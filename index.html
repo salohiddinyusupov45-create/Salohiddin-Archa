@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<title>Salohiddinning archasi 🎄</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 25%,#193d70,#071a35 72%);min-height:100vh;text-align:center;overflow-x:hidden}
+header{padding:18px 12px 8px;font-size:23px;font-weight:800}
+.sub{color:#c8d8ee;font-size:13px;margin:0 18px 12px}
+.scene{position:relative;width:min(94vw,440px);height:510px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.tree{position:relative;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:390px solid #13844c;filter:drop-shadow(0 10px 12px #001326)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #159653;filter:drop-shadow(0 5px 0 #075b39)}
+.t1{top:85px;--w:80px;--h:130px}.t2{top:165px;--w:120px;--h:145px}.t3{top:250px;--w:160px;--h:155px}
+.star{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:53px;filter:drop-shadow(0 0 15px #ffd65a)}
+.trunk{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:55px;height:65px;background:#9b552b;border-radius:5px}
+.ornament{position:absolute;z-index:4;border:2px solid #fff8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px;box-shadow:0 0 12px #fff8;cursor:pointer;transition:transform .15s}
+.ornament:active{transform:scale(.9)}
+.o1{top:140px;left:calc(50% - 12px);background:#e74b58}.o2{top:220px;left:calc(50% - 105px);background:#f0ad31}.o3{top:245px;left:calc(50% + 66px);background:#397bdc}.o4{top:325px;left:calc(50% - 135px);background:#c54f9a}.o5{top:345px;left:calc(50% + 98px);background:#e74b58}.o6{top:395px;left:calc(50% - 25px);background:#f0ad31}
+.garland{position:absolute;z-index:3;left:50%;width:240px;height:45px;border-bottom:3px solid #f4d66d;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.g1{top:195px}.g2{top:280px;width:300px}.g3{top:365px;width:345px}
+.card{background:#fff5df;color:#392a18;border-radius:26px 26px 0 0;padding:22px 18px 30px;min-height:280px;box-shadow:0 -8px 30px #0003}
+.card h2{margin:4px 0 8px;font-size:23px}.hint{color:#7c6b52;font-size:14px}
+button{border:0;border-radius:18px;padding:15px 20px;font-weight:800;font-size:16px;background:linear-gradient(#ffd64f,#f5a900);color:#382300;width:100%;max-width:420px;margin-top:14px;box-shadow:0 5px 0 #bd7b00;cursor:pointer}
+button.secondary{background:#e9dfcc;box-shadow:0 4px 0 #c9b99e}
+#quiz{display:none;text-align:left;max-width:480px;margin:auto}
+#quiz h2{text-align:center}.option{display:block;background:#fff;border:2px solid #eadfc9;border-radius:14px;padding:12px;margin:9px 0;width:100%;text-align:left;color:#392a18;box-shadow:none}
+#result{display:none}.score{font-size:34px;font-weight:900;color:#b87500}
+footer{font-size:11px;color:#a9bed7;padding:12px}
+</style>
+</head>
+<body>
+<header>Salohiddinning archasi 🎄</header>
+<p class="sub">Bezaklarni bos va Salohiddinni qanchalik yaxshi bilishingni sinab ko‘r!</p>
+<div id="home">
+  <div class="scene">
+    <div class="star">⭐</div>
+    <div class="tree"></div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+    <div class="garland g1"></div><div class="garland g2"></div><div class="garland g3"></div>
+    <div class="trunk"></div>
+    <div class="ornament o1" data-q="0">❤️</div><div class="ornament o2" data-q="1">⚽</div>
+    <div class="ornament o3" data-q="2">🎁</div><div class="ornament o4" data-q="3">🌟</div>
+    <div class="ornament o5" data-q="4">🔔</div><div class="ornament o6" data-q="5">💫</div>
+  </div>
+  <div class="card">
+    <h2>Archani bezash vaqti!</h2>
+    <p class="hint">Har bir bezak ortida bitta savol yashiringan.</p>
+    <button onclick="startQuiz()">O‘yinni boshlash</button>
+  </div>
+</div>
+<div id="quiz" class="card">
+  <p class="hint" id="progress"></p><h2 id="question"></h2><div id="options"></div>
+  <button id="next" onclick="nextQuestion()" style="display:none">Keyingi savol</button>
+</div>
+<div id="result" class="card">
+  <h2>Natijang 🎉</h2><div class="score" id="score"></div><p id="message"></p>
+  <button onclick="restart()">Qayta o‘ynash</button>
+</div>
+<footer>Bu o‘yin Salohiddin haqidagi savollar asosida tayyorlangan.</footer>
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+const questions = [
+ {q:"Salohiddinning sevimli futbolchisi kim?",a:["Lionel Messi","Cristiano Ronaldo","Neymar"],correct:0},
+ {q:"Salohiddinning sevimli klubi qaysi?",a:["Barcelona","Real Madrid","Manchester City"],correct:0},
+ {q:"Salohiddin qaysi tilni o‘rganishga qiziqadi?",a:["Xitoy tili","Ispan tili","Nemis tili"],correct:0},
+ {q:"Salohiddinning katta orzularidan biri nima?",a:["Sayohat qilish","Mashhur qo‘shiqchi bo‘lish","Oshpaz bo‘lish"],correct:0},
+ {q:"Salohiddin qaysi sportni yaxshi ko‘radi?",a:["Futbol","Basketbol","Tennis"],correct:0},
+ {q:"Salohiddinni qanchalik yaxshi taniysan?",a:["Juda yaxshi!","Yaxshigina","Hali unchalik emas"],correct:0}
+];
+let order=[],pos=0,points=0,answered=false;
+function startQuiz(){order=[...questions.keys()].sort(()=>Math.random()-.5);pos=0;points=0;document.getElementById('home').style.display='none';document.getElementById('result').style.display='none';document.getElementById('quiz').style.display='block';showQuestion();}
+function showQuestion(){answered=false;let q=questions[order[pos]];document.getElementById('progress').textContent=`${pos+1} / ${questions.length} savol`;document.getElementById('question').textContent=q.q;document.getElementById('next').style.display='none';let box=document.getElementById('options');box.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>choose(i,b);box.appendChild(b);});}
+function choose(i,btn){if(answered)return;answered=true;let q=questions[order[pos]];if(i===q.correct){points++;btn.style.borderColor='#24a35a';btn.textContent+=' ✓';}else{btn.style.borderColor='#d9534f';btn.textContent+=' ✕';}document.querySelectorAll('.option').forEach(x=>x.disabled=true);document.getElementById('next').style.display='block';}
+function nextQuestion(){pos++;if(pos<questions.length)showQuestion();else showResult();}
+function showResult(){document.getElementById('quiz').style.display='none';document.getElementById('result').style.display='block';document.getElementById('score').textContent=`${points}/${questions.length}`;document.getElementById('message').textContent=points>=5?'Salohiddinni juda yaxshi bilarkansan! ❤️':points>=3?'Yomon emas! Yana ko‘proq tanishib ol. 😊':'Salohiddin hali senga biroz sirli ekan! 😄';}
+function restart(){document.getElementById('result').style.display='none';document.getElementById('home').style.display='block';}
+document.querySelectorAll('.ornament').forEach(el=>el.addEventListener('click',startQuiz));
+</script>
+</body></html>
