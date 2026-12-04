@@ -1,82 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071a35">
-<title>Salohiddinning archasi 🎄</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 25%,#193d70,#071a35 72%);min-height:100vh;text-align:center;overflow-x:hidden}
-header{padding:18px 12px 8px;font-size:23px;font-weight:800}
-.sub{color:#c8d8ee;font-size:13px;margin:0 18px 12px}
-.scene{position:relative;width:min(94vw,440px);height:510px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.tree{position:relative;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:390px solid #13844c;filter:drop-shadow(0 10px 12px #001326)}
-.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #159653;filter:drop-shadow(0 5px 0 #075b39)}
-.t1{top:85px;--w:80px;--h:130px}.t2{top:165px;--w:120px;--h:145px}.t3{top:250px;--w:160px;--h:155px}
-.star{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:53px;filter:drop-shadow(0 0 15px #ffd65a)}
-.trunk{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:55px;height:65px;background:#9b552b;border-radius:5px}
-.ornament{position:absolute;z-index:4;border:2px solid #fff8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px;box-shadow:0 0 12px #fff8;cursor:pointer;transition:transform .15s}
-.ornament:active{transform:scale(.9)}
-.o1{top:140px;left:calc(50% - 12px);background:#e74b58}.o2{top:220px;left:calc(50% - 105px);background:#f0ad31}.o3{top:245px;left:calc(50% + 66px);background:#397bdc}.o4{top:325px;left:calc(50% - 135px);background:#c54f9a}.o5{top:345px;left:calc(50% + 98px);background:#e74b58}.o6{top:395px;left:calc(50% - 25px);background:#f0ad31}
-.garland{position:absolute;z-index:3;left:50%;width:240px;height:45px;border-bottom:3px solid #f4d66d;border-radius:0 0 50% 50%;transform:translateX(-50%)}
-.g1{top:195px}.g2{top:280px;width:300px}.g3{top:365px;width:345px}
-.card{background:#fff5df;color:#392a18;border-radius:26px 26px 0 0;padding:22px 18px 30px;min-height:280px;box-shadow:0 -8px 30px #0003}
-.card h2{margin:4px 0 8px;font-size:23px}.hint{color:#7c6b52;font-size:14px}
-button{border:0;border-radius:18px;padding:15px 20px;font-weight:800;font-size:16px;background:linear-gradient(#ffd64f,#f5a900);color:#382300;width:100%;max-width:420px;margin-top:14px;box-shadow:0 5px 0 #bd7b00;cursor:pointer}
-button.secondary{background:#e9dfcc;box-shadow:0 4px 0 #c9b99e}
-#quiz{display:none;text-align:left;max-width:480px;margin:auto}
-#quiz h2{text-align:center}.option{display:block;background:#fff;border:2px solid #eadfc9;border-radius:14px;padding:12px;margin:9px 0;width:100%;text-align:left;color:#392a18;box-shadow:none}
-#result{display:none}.score{font-size:34px;font-weight:900;color:#b87500}
-footer{font-size:11px;color:#a9bed7;padding:12px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salohiddinning archa viktorinasi 🎄</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: dark; --gold:#f6d77a; --panel:#172b2b; --muted:#b8c8c1; }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; padding:22px 14px 36px;
+      font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#f7f5e9;
+      background:radial-gradient(circle at 50% 5%,#28544a 0,#102c2a 45%,#091817 100%);
+      text-align:center;
+    }
+    .wrap { max-width:520px; margin:auto }
+    h1 { margin:8px 0 5px; font-size:clamp(25px,6vw,34px); color:var(--gold) }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:14px }
+    .tree-area { position:relative; width:min(100%,350px); height:390px; margin:0 auto 12px }
+    .star { position:absolute; z-index:3; top:0; left:50%; transform:translateX(-50%); color:#ffe28a; font-size:42px; text-shadow:0 0 18px #ffe28a }
+    .tree { position:absolute; top:40px; left:50%; transform:translateX(-50%); width:0; height:0;
+      border-left:150px solid transparent; border-right:150px solid transparent;
+      border-bottom:310px solid #176044; filter:drop-shadow(0 10px 10px #061512); }
+    .tree:before,.tree:after { content:""; position:absolute; left:-119px; border-left:119px solid transparent;
+      border-right:119px solid transparent; border-bottom:245px solid #1c7550; top:43px }
+    .tree:after { left:-85px; top:102px; border-left:85px solid transparent; border-right:85px solid transparent; border-bottom:180px solid #23845a }
+    .trunk { position:absolute; top:330px; left:50%; transform:translateX(-50%); width:42px; height:48px; background:#80502f; border-radius:4px }
+    .lights { position:absolute; inset:50px 20px 18px; z-index:4; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(4,1fr); align-items:center; justify-items:center; }
+    .ornament { border:2px solid #fff8; border-radius:50%; width:39px; height:39px; color:#18231e; font-weight:800; cursor:pointer;
+      box-shadow:0 2px 8px #06151299; background:#f3c85c; }
+    .ornament:nth-child(4n+2){background:#d86b69}.ornament:nth-child(4n+3){background:#80c9d0}.ornament:nth-child(4n){background:#e8e6d8}
+    .ornament:active { transform:scale(.92) }
+    .hint { color:var(--muted); font-size:13px; margin:8px 0 16px }
+    .panel { background:#102522eF; border:1px solid #ffffff20; border-radius:18px; padding:18px; text-align:left; box-shadow:0 12px 30px #0003 }
+    .panel h2 { text-align:center; margin:0 0 12px; font-size:20px; color:var(--gold) }
+    #question { font-size:17px; font-weight:650; line-height:1.4; margin:10px 0 14px; text-align:center }
+    .answers { display:grid; gap:9px }
+    .answer { width:100%; padding:12px 14px; border:1px solid #ffffff2a; border-radius:12px; background:#24413a; color:#fff; text-align:left; font-size:15px; cursor:pointer }
+    .answer:disabled { opacity:1; cursor:default }
+    .answer.correct { background:#236b47; border-color:#75d69a }
+    .answer.wrong { background:#713d40; border-color:#ef9a9a }
+    #feedback { min-height:24px; text-align:center; margin:12px 0 4px; font-size:14px; color:var(--gold) }
+    .controls { display:flex; gap:9px; margin-top:12px }
+    .controls button { flex:1; padding:11px; border:0; border-radius:12px; background:var(--gold); color:#263027; font-weight:750; cursor:pointer }
+    .controls button.secondary { background:#35564c; color:#fff }
+    .progress { color:var(--muted); font-size:13px; text-align:center; margin:10px 0 0 }
+    #result { text-align:center; line-height:1.6 }
+    .hidden { display:none }
+    footer { color:#91aaa0; font-size:12px; margin-top:18px }
+  </style>
 </head>
 <body>
-<header>Salohiddinning archasi 🎄</header>
-<p class="sub">Bezaklarni bos va Salohiddinni qanchalik yaxshi bilishingni sinab ko‘r!</p>
-<div id="home">
-  <div class="scene">
-    <div class="star">⭐</div>
-    <div class="tree"></div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
-    <div class="garland g1"></div><div class="garland g2"></div><div class="garland g3"></div>
-    <div class="trunk"></div>
-    <div class="ornament o1" data-q="0">❤️</div><div class="ornament o2" data-q="1">⚽</div>
-    <div class="ornament o3" data-q="2">🎁</div><div class="ornament o4" data-q="3">🌟</div>
-    <div class="ornament o5" data-q="4">🔔</div><div class="ornament o6" data-q="5">💫</div>
-  </div>
-  <div class="card">
-    <h2>Archani bezash vaqti!</h2>
-    <p class="hint">Har bir bezak ortida bitta savol yashiringan.</p>
-    <button onclick="startQuiz()">O‘yinni boshlash</button>
-  </div>
-</div>
-<div id="quiz" class="card">
-  <p class="hint" id="progress"></p><h2 id="question"></h2><div id="options"></div>
-  <button id="next" onclick="nextQuestion()" style="display:none">Keyingi savol</button>
-</div>
-<div id="result" class="card">
-  <h2>Natijang 🎉</h2><div class="score" id="score"></div><p id="message"></p>
-  <button onclick="restart()">Qayta o‘ynash</button>
-</div>
-<footer>Bu o‘yin Salohiddin haqidagi savollar asosida tayyorlangan.</footer>
+  <main class="wrap">
+    <h1>Salohiddinning archasi 🎄</h1>
+    <p class="sub">Bezaklardan birini bosib, men haqimda savolga javob ber!</p>
+
+    <div class="tree-area" aria-label="Yigirma bezakli archa">
+      <div class="star">★</div><div class="tree"></div><div class="trunk"></div>
+      <div class="lights" id="lights"></div>
+    </div>
+    <p class="hint">Har bir bezak — bitta savol. Jami 20 ta savol.</p>
+
+    <section class="panel" id="quiz">
+      <h2>🎁 Viktorinani boshlaymiz</h2>
+      <div id="question">Archadagi istalgan raqamli bezakni tanla.</div>
+      <div class="answers" id="answers"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="controls">
+        <button class="secondary" id="randomBtn">Tasodifiy savol</button>
+        <button id="nextBtn">Keyingi savol</button>
+      </div>
+      <div class="progress" id="progress">0 / 20 ta savol javoblandi · To‘g‘ri: 0</div>
+    </section>
+    <section class="panel hidden" id="result">
+      <h2>✨ Natija</h2>
+      <p id="resultText"></p>
+      <button id="restartBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:var(--gold);font-weight:750">Qayta boshlash</button>
+    </section>
+    <footer>Yangi yil kayfiyati bilan 🎄</footer>
+  </main>
+
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-const questions = [
- {q:"Salohiddinning sevimli futbolchisi kim?",a:["Lionel Messi","Cristiano Ronaldo","Neymar"],correct:0},
- {q:"Salohiddinning sevimli klubi qaysi?",a:["Barcelona","Real Madrid","Manchester City"],correct:0},
- {q:"Salohiddin qaysi tilni o‘rganishga qiziqadi?",a:["Xitoy tili","Ispan tili","Nemis tili"],correct:0},
- {q:"Salohiddinning katta orzularidan biri nima?",a:["Sayohat qilish","Mashhur qo‘shiqchi bo‘lish","Oshpaz bo‘lish"],correct:0},
- {q:"Salohiddin qaysi sportni yaxshi ko‘radi?",a:["Futbol","Basketbol","Tennis"],correct:0},
- {q:"Salohiddinni qanchalik yaxshi taniysan?",a:["Juda yaxshi!","Yaxshigina","Hali unchalik emas"],correct:0}
-];
-let order=[],pos=0,points=0,answered=false;
-function startQuiz(){order=[...questions.keys()].sort(()=>Math.random()-.5);pos=0;points=0;document.getElementById('home').style.display='none';document.getElementById('result').style.display='none';document.getElementById('quiz').style.display='block';showQuestion();}
-function showQuestion(){answered=false;let q=questions[order[pos]];document.getElementById('progress').textContent=`${pos+1} / ${questions.length} savol`;document.getElementById('question').textContent=q.q;document.getElementById('next').style.display='none';let box=document.getElementById('options');box.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>choose(i,b);box.appendChild(b);});}
-function choose(i,btn){if(answered)return;answered=true;let q=questions[order[pos]];if(i===q.correct){points++;btn.style.borderColor='#24a35a';btn.textContent+=' ✓';}else{btn.style.borderColor='#d9534f';btn.textContent+=' ✕';}document.querySelectorAll('.option').forEach(x=>x.disabled=true);document.getElementById('next').style.display='block';}
-function nextQuestion(){pos++;if(pos<questions.length)showQuestion();else showResult();}
-function showResult(){document.getElementById('quiz').style.display='none';document.getElementById('result').style.display='block';document.getElementById('score').textContent=`${points}/${questions.length}`;document.getElementById('message').textContent=points>=5?'Salohiddinni juda yaxshi bilarkansan! ❤️':points>=3?'Yomon emas! Yana ko‘proq tanishib ol. 😊':'Salohiddin hali senga biroz sirli ekan! 😄';}
-function restart(){document.getElementById('result').style.display='none';document.getElementById('home').style.display='block';}
-document.querySelectorAll('.ornament').forEach(el=>el.addEventListener('click',startQuiz));
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  // Savollar Salohiddin bergan javoblar asosida tuzildi.
+  const questions = [
+    {q:"Salohiddin qaysi faslni yoqtiradi?", a:["Bahor","Yoz","Kuz","Qish"], c:2},
+    {q:"Uning sevimli rangi qaysi?", a:["Oq","Qora","Ko‘k","Qizil"], c:1},
+    {q:"Salohiddin qaysi ichimlikni yoqtiradi?", a:["Choy","Fanta","Cola","Sharbat"], c:2},
+    {q:"U qaysi vaqtni ko‘proq yoqtiradi?", a:["Tong","Kunduz","Kechki payt","Tun"], c:3},
+    {q:"U yoqtiradigan qo‘shiq qaysi?", a:["Snowman","Believer","Perfect","Lovely"], c:0},
+    {q:"Salohiddin qaysi tilni o‘rganishni yoqtiradi?", a:["Xitoy tili","Ingliz tili","Nemis tili","Fransuz tili"], c:1},
+    {q:"U yoqtiradigan shahar qaysi?", a:["London","Rim","Parij","Tokio"], c:2},
+    {q:"Salohiddin yoqtiradigan davlatlardan biri qaysi?", a:["Norvegiya","Misr","Hindiston","Braziliya"], c:0},
+    {q:"Uning orzusi qanday hayot?", a:["Hashamatli hayot","Mashhur hayot","Oddiy hayot","Shovqinli hayot"], c:2},
+    {q:"Salohiddin qanday muhitni yoqtiradi?", a:["Shovqinli","Sokin","Juda gavjum","Doim bayramona"], c:1},
+    {q:"Uning g‘alati odati nima?", a:["Doim qo‘shiq aytish","O‘zi bilan gaplashish","Raqs tushish","Rasm chizish"], c:1},
+    {q:"Salohiddin qanday insonlarni qadrlaydi?", a:["Boy va mashhur","Mehribon va rostgo‘y","Hazilkash va shovqinli","Jiddiy va sovuqqon"], c:1},
+    {q:"Uning asosiy maqsadlaridan biri nima?", a:["Muvaffaqiyatga erishish","Mashhur bo‘lish","Ko‘p o‘yin o‘ynash","Doim sayohat qilish"], c:0},
+    {q:"Salohiddin uchun qanday do‘stlik muhim?", a:["Faqat manfaatli","Mehr va rostgo‘ylikka asoslangan","Faqat ko‘ngilochar","Raqobatga asoslangan"], c:1},
+    {q:"Uning sevimli fasli yana qaysi kayfiyatni eslatadi?", a:["Kuzgi sokinlik","Yozgi jazirama","Bahorgi yomg‘ir","Qishki sovuq"], c:0},
+    {q:"Salohiddin qaysi rangni tanlaydi?", a:["Sariq","Pushti","Qora","To‘q sariq"], c:2},
+    {q:"U qayerga borishni yoqtiradi?", a:["Parijga","Madr idga","Seulga","Dubayga"], c:0},
+    {q:"Norvegiya Salohiddin uchun nima?", a:["Yoqtirgan davlatlaridan biri","Sevimli shahri","Sevimli ichimligi","Musiqa nomi"], c:0},
+    {q:"U qanday muhitda o‘zini yaxshi his qiladi?", a:["Sokin va osoyishta muhitda","Juda shovqinli joyda","Doim gavjum joyda","Baland ovozli joyda"], c:0},
+    {q:"Salohiddin hayotda nimaga intiladi?", a:["Faqat mashhurlikka","Muvaffaqiyatga","Faqat sayohatga","Faqat o‘yin-kulgiga"], c:1}
+  ];
+
+  const lights = document.getElementById("lights");
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const feedback = document.getElementById("feedback");
+  const progress = document.getElementById("progress");
+  const nextBtn = document.getElementById("nextBtn");
+  let current = -1;
+  const answered = new Set();
+  const correct = new Set();
+
+  questions.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.className = "ornament";
+    b.textContent = i + 1;
+    b.setAttribute("aria-label", `${i + 1}-savol`);
+    b.addEventListener("click", () => showQuestion(i));
+    lights.appendChild(b);
+  });
+
+  function updateProgress() {
+    progress.textContent = `${answered.size} / 20 ta savol javoblandi · To‘g‘ri: ${correct.size}`;
+    [...lights.children].forEach((b, i) => {
+      b.style.outline = answered.has(i) ? (correct.has(i) ? "3px solid #75d69a" : "3px solid #ef9a9a") : "none";
+    });
+  }
+
+  function showQuestion(i) {
+    current = i;
+    const item = questions[i];
+    questionEl.textContent = `${i + 1}. ${item.q}`;
+    answersEl.innerHTML = "";
+    feedback.textContent = answered.has(i) ? (correct.has(i) ? "To‘g‘ri javob! ⭐" : "Bu savolga javob berilgansan.") : "";
+    item.a.forEach((option, idx) => {
+      const b = document.createElement("button");
+      b.className = "answer";
+      b.textContent = `${String.fromCharCode(65 + idx)}. ${option}`;
+      b.disabled = answered.has(i);
+      if (answered.has(i) && idx === item.c) b.classList.add("correct");
+      b.addEventListener("click", () => choose(idx));
+      answersEl.appendChild(b);
+    });
+    updateProgress();
+  }
+
+  function choose(idx) {
+    if (current < 0 || answered.has(current)) return;
+    const item = questions[current];
+    answered.add(current);
+    const buttons = [...answersEl.children];
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === item.c) b.classList.add("correct");
+      else if (j === idx) b.classList.add("wrong");
+    });
+    if (idx === item.c) {
+      correct.add(current);
+      feedback.textContent = "Barakalla! To‘g‘ri javob! 🎉";
+    } else {
+      feedback.textContent = `To‘g‘ri javob: ${item.a[item.c]}`;
+    }
+    updateProgress();
+    if (answered.size === questions.length) finish();
+  }
+
+  function pickUnanswered() {
+    const remaining = questions.map((_, i) => i).filter(i => !answered.has(i));
+    if (!remaining.length) return finish();
+    showQuestion(remaining[Math.floor(Math.random() * remaining.length)]);
+  }
+
+  function finish() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("resultText").textContent =
+      `20 ta savol tugadi! To‘g‘ri javoblar: ${correct.size} / 20. Ajoyib qatnashding!`;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (current < 0) return pickUnanswered();
+    const remaining = questions.map((_, i) => i).filter(i => !answered.has(i));
+    if (!remaining.length) return finish();
+    const next = remaining.find(i => i > current) ?? remaining[0];
+    showQuestion(next);
+  });
+  document.getElementById("randomBtn").addEventListener("click", pickUnanswered);
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    answered.clear(); correct.clear(); current = -1;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    questionEl.textContent = "Archadagi istalgan raqamli bezakni tanla.";
+    answersEl.innerHTML = ""; feedback.textContent = ""; updateProgress();
+  });
+  updateProgress();
 </script>
-</body></html>
+</body>
+</html>
