@@ -1,215 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b16">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Salohiddinning archa viktorinasi 🎄</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root { --gold:#f4d27a; --cream:#fff7df; --muted:#b8c9bf; --panel:#102b22; }
-    * { box-sizing:border-box; }
+    :root { color-scheme: dark; --gold:#f6d77a; --panel:#172b2b; --muted:#b8c8c1; }
+    * { box-sizing:border-box }
     body {
-      margin:0; min-height:100vh; color:var(--cream);
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-      background:radial-gradient(circle at 50% 8%,#234b38 0,#0b241b 42%,#06140f 100%);
-      padding:22px 14px 34px; text-align:center;
+      margin:0; min-height:100vh; padding:22px 14px 36px;
+      font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#f7f5e9;
+      background:radial-gradient(circle at 50% 5%,#28544a 0,#102c2a 45%,#091817 100%);
+      text-align:center;
     }
-    .wrap { max-width:680px; margin:auto; }
-    h1 { color:var(--gold); margin:5px 0 6px; font-size:clamp(25px,6vw,36px); }
-    .sub { color:var(--muted); margin:0 auto 18px; font-size:14px; }
-    .scoreline { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .pill { background:#17392c; border:1px solid #315744; border-radius:999px; padding:7px 13px; font-size:13px; }
-    .tree-area { position:relative; width:min(100%,390px); height:420px; margin:0 auto 15px; }
-    .tree { position:absolute; inset:8px 0 0; width:100%; height:390px; filter:drop-shadow(0 8px 12px #0008); }
-    .star { position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:42px; color:#ffe28a; text-shadow:0 0 18px #ffd85b; z-index:2; }
-    .baubles { position:absolute; inset:20px 0 0; }
-    .ball {
-      position:absolute; width:42px; height:42px; border-radius:50%;
-      border:2px solid #ffffff99; color:#18251b; font-weight:800; font-size:14px;
-      display:grid; place-items:center; cursor:pointer; box-shadow:inset -5px -6px 8px #0004,0 3px 8px #0006;
-      transition:transform .15s;
-    }
-    .ball:active { transform:scale(.9); }
-    .ball.done { outline:3px solid #f8e4a0; }
-    .ball.current { box-shadow:0 0 0 4px #fff6,0 0 18px #ffe28a; }
-    .qcard { background:linear-gradient(145deg,#17392c,#0d251d); border:1px solid #3c644d; border-radius:20px; padding:19px 16px; text-align:left; box-shadow:0 12px 30px #0004; }
-    .qtop { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px; margin-bottom:9px; }
-    #question { font-size:19px; line-height:1.35; font-weight:750; margin:0 0 15px; }
-    .answers { display:grid; gap:9px; }
-    .answer {
-      width:100%; border:1px solid #456b55; background:#17372b; color:var(--cream);
-      border-radius:12px; padding:12px 13px; text-align:left; font-size:15px; cursor:pointer;
-    }
-    .answer:disabled { cursor:default; opacity:1; }
-    .answer.correct { background:#1d6543; border-color:#72d69c; }
-    .answer.wrong { background:#6b342e; border-color:#e99b8f; }
-    #feedback { min-height:25px; margin:12px 0 2px; font-size:14px; color:var(--gold); }
-    .actions { display:flex; gap:9px; margin-top:10px; }
-    .action { flex:1; border:0; border-radius:12px; padding:12px 10px; font-weight:750; cursor:pointer; }
-    #next { background:var(--gold); color:#1b281d; }
-    #reset { background:#244638; color:var(--cream); border:1px solid #456b55; }
-    .hint { color:#9fb5a8; font-size:12px; margin:13px 0 0; }
-    .finish { display:none; text-align:center; padding:8px 2px 3px; }
-    .finish h2 { color:var(--gold); }
-    @media (max-width:380px) { .tree-area{height:385px}.tree{height:360px}.ball{width:37px;height:37px;font-size:12px} }
+    .wrap { max-width:520px; margin:auto }
+    h1 { margin:8px 0 5px; font-size:clamp(25px,6vw,34px); color:var(--gold) }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:14px }
+    .tree-area { position:relative; width:min(100%,350px); height:390px; margin:0 auto 12px }
+    .star { position:absolute; z-index:3; top:0; left:50%; transform:translateX(-50%); color:#ffe28a; font-size:42px; text-shadow:0 0 18px #ffe28a }
+    .tree { position:absolute; top:40px; left:50%; transform:translateX(-50%); width:0; height:0;
+      border-left:150px solid transparent; border-right:150px solid transparent;
+      border-bottom:310px solid #176044; filter:drop-shadow(0 10px 10px #061512); }
+    .tree:before,.tree:after { content:""; position:absolute; left:-119px; border-left:119px solid transparent;
+      border-right:119px solid transparent; border-bottom:245px solid #1c7550; top:43px }
+    .tree:after { left:-85px; top:102px; border-left:85px solid transparent; border-right:85px solid transparent; border-bottom:180px solid #23845a }
+    .trunk { position:absolute; top:330px; left:50%; transform:translateX(-50%); width:42px; height:48px; background:#80502f; border-radius:4px }
+    .lights { position:absolute; inset:50px 20px 18px; z-index:4; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(4,1fr); align-items:center; justify-items:center; }
+    .ornament { border:2px solid #fff8; border-radius:50%; width:39px; height:39px; color:#18231e; font-weight:800; cursor:pointer;
+      box-shadow:0 2px 8px #06151299; background:#f3c85c; }
+    .ornament:nth-child(4n+2){background:#d86b69}.ornament:nth-child(4n+3){background:#80c9d0}.ornament:nth-child(4n){background:#e8e6d8}
+    .ornament:active { transform:scale(.92) }
+    .hint { color:var(--muted); font-size:13px; margin:8px 0 16px }
+    .panel { background:#102522eF; border:1px solid #ffffff20; border-radius:18px; padding:18px; text-align:left; box-shadow:0 12px 30px #0003 }
+    .panel h2 { text-align:center; margin:0 0 12px; font-size:20px; color:var(--gold) }
+    #question { font-size:17px; font-weight:650; line-height:1.4; margin:10px 0 14px; text-align:center }
+    .answers { display:grid; gap:9px }
+    .answer { width:100%; padding:12px 14px; border:1px solid #ffffff2a; border-radius:12px; background:#24413a; color:#fff; text-align:left; font-size:15px; cursor:pointer }
+    .answer:disabled { opacity:1; cursor:default }
+    .answer.correct { background:#236b47; border-color:#75d69a }
+    .answer.wrong { background:#713d40; border-color:#ef9a9a }
+    #feedback { min-height:24px; text-align:center; margin:12px 0 4px; font-size:14px; color:var(--gold) }
+    .controls { display:flex; gap:9px; margin-top:12px }
+    .controls button { flex:1; padding:11px; border:0; border-radius:12px; background:var(--gold); color:#263027; font-weight:750; cursor:pointer }
+    .controls button.secondary { background:#35564c; color:#fff }
+    .progress { color:var(--muted); font-size:13px; text-align:center; margin:10px 0 0 }
+    #result { text-align:center; line-height:1.6 }
+    .hidden { display:none }
+    footer { color:#91aaa0; font-size:12px; margin-top:18px }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>🎄 Salohiddinning archasi</h1>
-  <p class="sub">Archa bezaklarini bosib, men haqimdagi savollarga javob ber!</p>
-  <div class="scoreline">
-    <span class="pill">⭐ Ball: <b id="score">0</b>/20</span>
-    <span class="pill">🎁 Javob berildi: <b id="done">0</b>/20</span>
-  </div>
+  <main class="wrap">
+    <h1>Salohiddinning archasi 🎄</h1>
+    <p class="sub">Bezaklardan birini bosib, men haqimda savolga javob ber!</p>
 
-  <div class="tree-area" aria-label="Savollar joylashgan archa">
-    <div class="star">★</div>
-    <svg class="tree" viewBox="0 0 360 390" aria-hidden="true">
-      <path d="M180 28 L72 155 L132 145 L48 245 L126 230 L22 330 L338 330 L234 230 L312 245 L228 145 L288 155 Z" fill="#17613d" stroke="#3c9b62" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M164 326 L196 326 L202 380 L158 380 Z" fill="#80502e"/>
-      <path d="M180 35 L180 325" stroke="#4a9d62" stroke-width="3" opacity=".35"/>
-      <path d="M70 245 Q180 285 290 245 M95 165 Q180 205 265 165" fill="none" stroke="#d9c16d" stroke-width="3" opacity=".55"/>
-    </svg>
-    <div class="baubles" id="baubles"></div>
-  </div>
-
-  <section class="qcard" id="quiz">
-    <div class="qtop"><span id="number">1-savol</span><span>Bezakni tanla 🎄</span></div>
-    <p id="question">Savol yuklanmoqda...</p>
-    <div class="answers" id="answers"></div>
-    <div id="feedback" aria-live="polite"></div>
-    <div class="actions">
-      <button class="action" id="next" type="button">Keyingi savol →</button>
-      <button class="action" id="reset" type="button">Qayta boshlash</button>
+    <div class="tree-area" aria-label="Yigirma bezakli archa">
+      <div class="star">★</div><div class="tree"></div><div class="trunk"></div>
+      <div class="lights" id="lights"></div>
     </div>
-    <p class="hint">Istalgan raqamli bezakni bosib, savolni tanlashing mumkin.</p>
-  </section>
+    <p class="hint">Har bir bezak — bitta savol. Jami 20 ta savol.</p>
 
-  <section class="qcard finish" id="finish">
-    <div style="font-size:42px">🎉🎄</div>
-    <h2>Viktorina tugadi!</h2>
-    <p id="result"></p>
-    <button class="action" id="again" type="button" style="background:var(--gold);color:#1b281d">Yana o‘ynash</button>
-  </section>
-</div>
+    <section class="panel" id="quiz">
+      <h2>🎁 Viktorinani boshlaymiz</h2>
+      <div id="question">Archadagi istalgan raqamli bezakni tanla.</div>
+      <div class="answers" id="answers"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="controls">
+        <button class="secondary" id="randomBtn">Tasodifiy savol</button>
+        <button id="nextBtn">Keyingi savol</button>
+      </div>
+      <div class="progress" id="progress">0 / 20 ta savol javoblandi · To‘g‘ri: 0</div>
+    </section>
+    <section class="panel hidden" id="result">
+      <h2>✨ Natija</h2>
+      <p id="resultText"></p>
+      <button id="restartBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:var(--gold);font-weight:750">Qayta boshlash</button>
+    </section>
+    <footer>Yangi yil kayfiyati bilan 🎄</footer>
+  </main>
+
 <script>
-  const tg = window.Telegram && window.Telegram.WebApp;
+  const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
-  // Dastlabki 6 ta savol va yangi 14 ta savol — jami 20 ta, takrorlanmaydi.
+  // Savollar Salohiddin bergan javoblar asosida tuzildi.
   const questions = [
-    {q:"Mening yoqtirgan rangim qaysi?", a:["Qora","Oq","Ko‘k","Qizil"], c:0},
-    {q:"Qaysi faslni yaxshi ko‘raman?", a:["Bahor","Yoz","Kuz","Qish"], c:2},
-    {q:"Qaysi payt menga ko‘proq yoqadi?", a:["Tong","Kunduz","Kechki payt","Tun"], c:3},
-    {q:"Yoqtirgan ichimligim qaysi?", a:["Choy","Cola","Sharbat","Qahva"], c:1},
-    {q:"Qaysi qo‘shiqni yoqtiraman?", a:["Snowman","Believer","Perfect","Lovely"], c:0},
-    {q:"Qaysi o‘yinni yoqtiraman?", a:["PUBG Mobile","Free Fire","eFootball","Minecraft"], c:2},
-
-    {q:"Yoqtirgan futbol klubim qaysi?", a:["Real Madrid","Barcelona","Manchester City","Inter"], c:1},
-    {q:"Eng yoqtirgan futbolchim kim?", a:["Cristiano Ronaldo","Neymar","Leo Messi","Kylian Mbappé"], c:2},
-    {q:"Futbolda qaysi pozitsiyalarda o‘ynashni yoqtiraman?", a:["GK yoki ST","CB yoki LW","CM yoki RB","CDM yoki RW"], c:1},
-    {q:"Eng katta maqsadim nima?", a:["Mashhur bo‘lish","Orzuimga erishish","Ko‘p sayohat qilish","Boshqa"], c:1},
-    {q:"Qaysi davlatda yashashni xohlayman?", a:["Fransiya","Italiya","Norvegiya","Yaponiya"], c:2},
-    {q:"Sayohat qilishni yoqtiramanmi?", a:["Ha, albatta","Yo‘q","Faqat yozda","Hali bilmayman"], c:0},
-    {q:"Bo‘sh vaqtimda nima qilishni yoqtiraman?", a:["Kitob o‘qish","Rasm chizish","Uxlash","Sport qilish"], c:2},
-    {q:"Qaysi ob-havo menga yoqadi?", a:["Quyoshli","Qorli","Shamolli","Yomg‘irli"], c:3},
-    {q:"Menga eng katta motivatsiya beradigan narsa nima?", a:["Pul","Yaqinlarimning ishonchi","Mashhurlik","Musobaqa"], c:1},
-    {q:"Qaysi serialni yoqtiraman?", a:["Wednesday","Loki","Stranger Things","Sherlock"], c:1},
-    {q:"Qaysi hayvonni yoqtiraman?", a:["It","Mushuk","Quyon","Ot"], c:1},
-    {q:"O‘zimni qanday ta’riflayman?", a:["Juda shovqinli","Jiddiy va sovuqqon","Oddiy, oddiy","Doim quvnoq"], c:2},
-    {q:"Kelajak haqida fikrim qaysi javobga yaqin?", a:["Faqat bitta kasbni tanlaganman","Nasib qilgani","Hali o‘ylamaganman","Mashhur bo‘lishni istayman"], c:1},
-    {q:"Qaysi shaharga borishni juda xohlayman?", a:["London","Parij","Seul","Rim"], c:1}
+    {q:"Salohiddin qaysi faslni yoqtiradi?", a:["Bahor","Yoz","Kuz","Qish"], c:2},
+    {q:"Uning sevimli rangi qaysi?", a:["Oq","Qora","Ko‘k","Qizil"], c:1},
+    {q:"Salohiddin qaysi ichimlikni yoqtiradi?", a:["Choy","Fanta","Cola","Sharbat"], c:2},
+    {q:"U qaysi vaqtni ko‘proq yoqtiradi?", a:["Tong","Kunduz","Kechki payt","Tun"], c:3},
+    {q:"U yoqtiradigan qo‘shiq qaysi?", a:["Snowman","Believer","Perfect","Lovely"], c:0},
+    {q:"Salohiddin qaysi tilni o‘rganishni yoqtiradi?", a:["Xitoy tili","Ingliz tili","Nemis tili","Fransuz tili"], c:1},
+    {q:"U yoqtiradigan shahar qaysi?", a:["London","Rim","Parij","Tokio"], c:2},
+    {q:"Salohiddin yoqtiradigan davlatlardan biri qaysi?", a:["Norvegiya","Misr","Hindiston","Braziliya"], c:0},
+    {q:"Uning orzusi qanday hayot?", a:["Hashamatli hayot","Mashhur hayot","Oddiy hayot","Shovqinli hayot"], c:2},
+    {q:"Salohiddin qanday muhitni yoqtiradi?", a:["Shovqinli","Sokin","Juda gavjum","Doim bayramona"], c:1},
+    {q:"Uning g‘alati odati nima?", a:["Doim qo‘shiq aytish","O‘zi bilan gaplashish","Raqs tushish","Rasm chizish"], c:1},
+    {q:"Salohiddin qanday insonlarni qadrlaydi?", a:["Boy va mashhur","Mehribon va rostgo‘y","Hazilkash va shovqinli","Jiddiy va sovuqqon"], c:1},
+    {q:"Uning asosiy maqsadlaridan biri nima?", a:["Muvaffaqiyatga erishish","Mashhur bo‘lish","Ko‘p o‘yin o‘ynash","Doim sayohat qilish"], c:0},
+    {q:"Salohiddin uchun qanday do‘stlik muhim?", a:["Faqat manfaatli","Mehr va rostgo‘ylikka asoslangan","Faqat ko‘ngilochar","Raqobatga asoslangan"], c:1},
+    {q:"Uning sevimli fasli yana qaysi kayfiyatni eslatadi?", a:["Kuzgi sokinlik","Yozgi jazirama","Bahorgi yomg‘ir","Qishki sovuq"], c:0},
+    {q:"Salohiddin qaysi rangni tanlaydi?", a:["Sariq","Pushti","Qora","To‘q sariq"], c:2},
+    {q:"U qayerga borishni yoqtiradi?", a:["Parijga","Madr idga","Seulga","Dubayga"], c:0},
+    {q:"Norvegiya Salohiddin uchun nima?", a:["Yoqtirgan davlatlaridan biri","Sevimli shahri","Sevimli ichimligi","Musiqa nomi"], c:0},
+    {q:"U qanday muhitda o‘zini yaxshi his qiladi?", a:["Sokin va osoyishta muhitda","Juda shovqinli joyda","Doim gavjum joyda","Baland ovozli joyda"], c:0},
+    {q:"Salohiddin hayotda nimaga intiladi?", a:["Faqat mashhurlikka","Muvaffaqiyatga","Faqat sayohatga","Faqat o‘yin-kulgiga"], c:1}
   ];
 
-  const colors = ["#e85d55","#f4d27a","#72b9df","#d98bd2","#e9eee6"];
-  const positions = [
-    [50,18],[29,27],[69,28],[17,43],[42,42],[61,43],[83,43],
-    [28,57],[49,55],[70,57],[11,72],[32,73],[51,72],[72,74],[90,70],
-    [21,87],[42,88],[61,87],[80,87],[50,97]
-  ];
-  let current = 0, score = 0, answered = Array(questions.length).fill(false), selected = false;
+  const lights = document.getElementById("lights");
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const feedback = document.getElementById("feedback");
+  const progress = document.getElementById("progress");
+  const nextBtn = document.getElementById("nextBtn");
+  let current = -1;
+  const answered = new Set();
+  const correct = new Set();
 
-  const $ = id => document.getElementById(id);
-  function renderBalls() {
-    $("baubles").innerHTML = "";
-    positions.forEach((p,i) => {
+  questions.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.className = "ornament";
+    b.textContent = i + 1;
+    b.setAttribute("aria-label", `${i + 1}-savol`);
+    b.addEventListener("click", () => showQuestion(i));
+    lights.appendChild(b);
+  });
+
+  function updateProgress() {
+    progress.textContent = `${answered.size} / 20 ta savol javoblandi · To‘g‘ri: ${correct.size}`;
+    [...lights.children].forEach((b, i) => {
+      b.style.outline = answered.has(i) ? (correct.has(i) ? "3px solid #75d69a" : "3px solid #ef9a9a") : "none";
+    });
+  }
+
+  function showQuestion(i) {
+    current = i;
+    const item = questions[i];
+    questionEl.textContent = `${i + 1}. ${item.q}`;
+    answersEl.innerHTML = "";
+    feedback.textContent = answered.has(i) ? (correct.has(i) ? "To‘g‘ri javob! ⭐" : "Bu savolga javob berilgansan.") : "";
+    item.a.forEach((option, idx) => {
       const b = document.createElement("button");
-      b.className = "ball" + (answered[i] ? " done" : "") + (i===current ? " current" : "");
-      b.style.left = `calc(${p[0]}% - 21px)`;
-      b.style.top = `calc(${p[1]}% - 21px)`;
-      b.style.background = colors[i % colors.length];
-      b.textContent = answered[i] ? "✓" : i+1;
-      b.setAttribute("aria-label", `${i+1}-savol`);
-      b.addEventListener("click", () => showQuestion(i));
-      $("baubles").appendChild(b);
+      b.className = "answer";
+      b.textContent = `${String.fromCharCode(65 + idx)}. ${option}`;
+      b.disabled = answered.has(i);
+      if (answered.has(i) && idx === item.c) b.classList.add("correct");
+      b.addEventListener("click", () => choose(idx));
+      answersEl.appendChild(b);
     });
+    updateProgress();
   }
-  function showQuestion(index) {
-    current = index; selected = false;
+
+  function choose(idx) {
+    if (current < 0 || answered.has(current)) return;
     const item = questions[current];
-    $("number").textContent = `${current+1}-savol`;
-    $("question").textContent = item.q;
-    $("feedback").textContent = "";
-    $("answers").innerHTML = "";
-    item.a.forEach((answer,i) => {
-      const btn = document.createElement("button");
-      btn.className = "answer";
-      btn.textContent = `${["A","B","C","D"][i]}. ${answer}`;
-      btn.addEventListener("click", () => choose(i));
-      $("answers").appendChild(btn);
-    });
-    $("quiz").style.display = "block";
-    $("finish").style.display = "none";
-    renderBalls();
-  }
-  function choose(index) {
-    if (selected || answered[current]) return;
-    selected = true;
-    const correct = questions[current].c;
-    const buttons = [...$("answers").children];
-    buttons.forEach((b,i) => {
+    answered.add(current);
+    const buttons = [...answersEl.children];
+    buttons.forEach((b, j) => {
       b.disabled = true;
-      if (i === correct) b.classList.add("correct");
-      else if (i === index) b.classList.add("wrong");
+      if (j === item.c) b.classList.add("correct");
+      else if (j === idx) b.classList.add("wrong");
     });
-    if (index === correct) {
-      score++;
-      $("feedback").textContent = "To‘g‘ri! 🎉";
+    if (idx === item.c) {
+      correct.add(current);
+      feedback.textContent = "Barakalla! To‘g‘ri javob! 🎉";
     } else {
-      $("feedback").textContent = `Bu safar topolmading. To‘g‘ri javob: ${questions[current].a[correct]}`;
+      feedback.textContent = `To‘g‘ri javob: ${item.a[item.c]}`;
     }
-    answered[current] = true;
-    updateStats(); renderBalls();
-    if (answered.every(Boolean)) {
-      $("next").textContent = "Natijani ko‘rish →";
-    }
+    updateProgress();
+    if (answered.size === questions.length) finish();
   }
-  function updateStats() {
-    $("score").textContent = score;
-    $("done").textContent = answered.filter(Boolean).length;
+
+  function pickUnanswered() {
+    const remaining = questions.map((_, i) => i).filter(i => !answered.has(i));
+    if (!remaining.length) return finish();
+    showQuestion(remaining[Math.floor(Math.random() * remaining.length)]);
   }
-  function nextQuestion() {
-    if (answered.every(Boolean)) {
-      $("quiz").style.display = "none";
-      $("finish").style.display = "block";
-      $("result").textContent = `Siz ${questions.length} ta savoldan ${score} tasiga to‘g‘ri javob berdingiz!`;
-      return;
-    }
-    let next = (current + 1) % questions.length;
-    while (answered[next]) next = (next + 1) % questions.length;
+
+  function finish() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("resultText").textContent =
+      `20 ta savol tugadi! To‘g‘ri javoblar: ${correct.size} / 20. Ajoyib qatnashding!`;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (current < 0) return pickUnanswered();
+    const remaining = questions.map((_, i) => i).filter(i => !answered.has(i));
+    if (!remaining.length) return finish();
+    const next = remaining.find(i => i > current) ?? remaining[0];
     showQuestion(next);
-  }
-  function reset() {
-    score = 0; answered = Array(questions.length).fill(false);
-    $("next").textContent = "Keyingi savol →";
-    updateStats(); showQuestion(0);
-  }
-  $("next").addEventListener("click", nextQuestion);
-  $("reset").addEventListener("click", reset);
-  $("again").addEventListener("click", reset);
-  showQuestion(0);
+  });
+  document.getElementById("randomBtn").addEventListener("click", pickUnanswered);
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    answered.clear(); correct.clear(); current = -1;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    questionEl.textContent = "Archadagi istalgan raqamli bezakni tanla.";
+    answersEl.innerHTML = ""; feedback.textContent = ""; updateProgress();
+  });
+  updateProgress();
 </script>
 </body>
 </html>
